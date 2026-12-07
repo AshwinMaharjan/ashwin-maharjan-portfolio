@@ -1,31 +1,45 @@
 @import "tailwindcss";
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-24px);
-  }
+/*
+  Design system
+  -------------
+  One neutral, near-black base, two surface steps, one hairline colour,
+  three text tones and a single accent (the cyan from the portrait).
+  No gradients, glows or blur: depth comes from solid surfaces and borders.
+*/
+@theme {
+  /* Accent */
+  --color-primary: #22d3ee;
+  --color-primary-hover: #67e3f3;
+
+  /* Neutrals */
+  --color-bg: #111113;
+  --color-surface: #18181b;
+  --color-surface-2: #222226;
+  --color-line: #2c2c31;
+
+  /* Text */
+  --color-heading: #f4f4f2;
+  --color-body: #a6a6a1;
+  --color-muted: #75756f;
+
+  /* Status (toast only) */
+  --color-success: #4ade80;
+  --color-danger: #f87171;
+
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-heading: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 html {
   scroll-padding-top: 80px;
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@theme {
-  --color-primary: #22d3ee;
-  --color-primary-hover: #06b6d4;
-  --color-secondary: #818cf8;
-  --color-accent: #fbbf24;
-  --color-bg: #0b1120;
-  --color-surface: #131b2e;
-  --color-line: #1e293b;
-  --color-heading: #f1f5f9;
-  --color-body: #94a3b8;
-  --color-muted: #64748b;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-heading: "Space Grotesk", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
 }

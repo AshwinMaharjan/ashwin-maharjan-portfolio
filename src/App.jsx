@@ -9,7 +9,7 @@ import Contact from "./assets/pages/Contact";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#20242c] font-['Poppins',sans-serif] text-white">
+    <div className="min-h-screen bg-bg font-sans text-body">
       <Header />
 
       <main>
