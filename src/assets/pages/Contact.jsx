@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import ScrollReveal from "scrollreveal";
 import {
   FaGithub,
   FaLinkedin,
   FaEnvelope,
-  FaWhatsapp,
   FaInstagram,
   FaFacebookF,
   FaArrowRight,
 } from "react-icons/fa";
+import SectionHeading from "../../components/SectionHeading";
+import { btnPrimary, card, iconTile, sectionPad, useReveal } from "../../lib/ui";
 
 const FORMSPREE_URL = "https://formspree.io/f/xlgrdgzp";
 
@@ -19,12 +19,6 @@ const socials = [
     title: "Email",
     value: "maharjan.ashwin098@gmail.com",
     href: "mailto:maharjan.ashwin098@gmail.com",
-  },
-  {
-    icon: FaWhatsapp,
-    title: "WhatsApp",
-    value: "+977 986-0214171",
-    href: "https://wa.me/9779860214171",
   },
   {
     icon: FaLinkedin,
@@ -52,11 +46,8 @@ const socials = [
   },
 ];
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
-
 const inputClass =
-  "w-full rounded-xl border border-line bg-bg/60 px-4 py-3 text-base text-heading placeholder:text-muted outline-none transition-all duration-200 focus:border-primary/60 focus:ring-2 focus:ring-primary/25";
+  "w-full rounded-lg border border-line bg-bg px-4 py-3 text-base text-heading placeholder:text-muted outline-none transition-colors duration-200 hover:border-muted focus:border-primary";
 
 function Field({ label, children }) {
   return (
@@ -76,20 +67,7 @@ export default function Contact() {
   const [sending, setSending] = useState(false);
   const [toast, setToast] = useState({ message: "", type: "success", visible: false });
 
-  // One calm reveal (skipped when the visitor prefers reduced motion)
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const els = [headingRef.current, contentRef.current];
-    const sr = ScrollReveal({
-      distance: "40px",
-      duration: 1100,
-      delay: 150,
-      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-    });
-    sr.reveal(headingRef.current, { origin: "bottom" });
-    sr.reveal(contentRef.current, { origin: "bottom", delay: 300 });
-    return () => els.forEach((el) => sr.clean(el));
-  }, []);
+  useReveal([headingRef, contentRef]);
 
   // Clear the toast timer when leaving the page
   useEffect(() => () => clearTimeout(toastTimer.current), []);
@@ -142,60 +120,46 @@ export default function Contact() {
     }
   };
 
-  return (
-    <section
-      id="contact"
-      className="relative isolate w-full overflow-hidden border-t border-line bg-bg px-6 py-16 md:px-10 md:py-20 xl:px-[100px]"
-    >
-      {/* Background: one soft glow */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -left-32 bottom-0 h-[26rem] w-[26rem] rounded-full bg-primary/10 blur-3xl" />
-      </div>
+  const ok = toast.type === "success";
 
+  return (
+    <section id="contact" className={`w-full border-t border-line bg-bg ${sectionPad}`}>
       <div className="mx-auto w-full max-w-[1200px]">
-        <div ref={headingRef} className="text-center">
-          <h2 className="font-heading text-4xl font-bold tracking-tight text-heading md:text-5xl">
-            Contact me
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-body md:text-lg">
-            Have a project in mind or just want to say hi? Send a message or
-            reach me on any of these.
-          </p>
+        <div ref={headingRef}>
+          <SectionHeading
+            index="05"
+            label="Contact"
+            title="Contact me"
+            intro="Have a project in mind or just want to say hi? Send a message or reach me on any of these."
+          />
         </div>
 
-        <div
-          ref={contentRef}
-          className="mt-12 grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-10"
-        >
-          {/* Left: ways to reach me */}
-          <ul className="space-y-3">
+        <div ref={contentRef} className="mt-12 grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-10">
+          {/* Left: ways to reach me, as one list */}
+          <ul className={`${card} divide-y divide-line self-start overflow-hidden`}>
             {socials.map(({ icon: Icon, title, value, href }) => (
               <li key={title}>
                 <a
                   href={href}
                   target={href.startsWith("mailto:") ? undefined : "_blank"}
                   rel="noopener noreferrer"
-                  className={`group flex items-center gap-4 rounded-2xl border border-line bg-surface/60 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-[0_16px_32px_-18px] hover:shadow-primary/40 motion-reduce:transition-none ${focusRing}`}
+                  className={`group flex items-center gap-4 p-4 transition-colors duration-200 hover:bg-surface-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary`}
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-primary/20 bg-primary/10 text-lg text-primary transition-colors duration-300 group-hover:border-primary/50 group-hover:bg-primary group-hover:text-bg">
+                  <span className={`${iconTile} h-10 w-10 text-base`}>
                     <Icon />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-medium text-heading">{title}</span>
                     <span className="block truncate text-sm text-body">{value}</span>
                   </span>
-                  <FaArrowRight className="shrink-0 text-sm text-muted transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary" />
+                  <FaArrowRight className="shrink-0 text-sm text-muted transition-[color,translate] duration-200 group-hover:translate-x-0.5 group-hover:text-primary" />
                 </a>
               </li>
             ))}
           </ul>
 
           {/* Right: form */}
-          <form
-            ref={formRef}
-            onSubmit={handleSubmit}
-            className="rounded-2xl border border-line bg-surface/60 p-6 backdrop-blur-md md:p-8"
-          >
+          <form ref={formRef} onSubmit={handleSubmit} className={`${card} p-6 md:p-8`}>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               <Field label="Full name">
                 <input
@@ -253,7 +217,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={sending}
-              className={`mt-6 w-full rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-bg shadow-[0_0_28px_-8px] shadow-primary transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 motion-reduce:transition-none sm:w-auto ${focusRing}`}
+              className={`${btnPrimary} mt-6 w-full px-8 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto`}
             >
               {sending ? "Sending..." : "Send message"}
             </button>
@@ -265,20 +229,12 @@ export default function Contact() {
       <div
         role="status"
         aria-live="polite"
-        className={`fixed right-6 top-24 z-[100] flex max-w-[360px] items-start gap-3 rounded-xl border border-line border-l-4 bg-surface px-5 py-4 text-sm text-heading shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all duration-300 ${
-          toast.type === "success" ? "border-l-green-400" : "border-l-red-400"
-        } ${
-          toast.visible
-            ? "translate-x-0 opacity-100"
-            : "pointer-events-none translate-x-8 opacity-0"
-        }`}
+        className={`fixed right-4 top-20 z-[100] flex max-w-[360px] items-start gap-3 rounded-lg border border-line border-l-4 bg-surface-2 px-5 py-4 text-sm text-heading shadow-lg shadow-black/30 transition-[opacity,translate] duration-300 sm:right-6 md:top-24 ${
+          ok ? "border-l-success" : "border-l-danger"
+        } ${toast.visible ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-4 opacity-0"}`}
       >
-        <span
-          className={`text-lg font-bold ${
-            toast.type === "success" ? "text-green-400" : "text-red-400"
-          }`}
-        >
-          {toast.type === "success" ? "✓" : "✗"}
+        <span className={`text-lg font-bold ${ok ? "text-success" : "text-danger"}`}>
+          {ok ? "✓" : "✗"}
         </span>
         <span>{toast.message}</span>
       </div>
