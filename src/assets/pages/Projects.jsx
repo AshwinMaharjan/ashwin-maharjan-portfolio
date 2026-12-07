@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
-import ScrollReveal from "scrollreveal";
+import { useRef, useState } from "react";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import SectionHeading from "../../components/SectionHeading";
+import { btnPrimary, btnSecondary, card, chip, focusRing, sectionPad, useReveal } from "../../lib/ui";
 
 // category: "fullstack" or "frontend" (used by the filter buttons)
 const projects = [
@@ -89,59 +90,35 @@ const filters = [
 
 const categoryLabel = { fullstack: "Full Stack", frontend: "Frontend" };
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
-
 export default function Projects() {
   const headingRef = useRef(null);
   const contentRef = useRef(null);
   const [filter, setFilter] = useState("all");
 
-  // One calm reveal (skipped when the visitor prefers reduced motion)
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const els = [headingRef.current, contentRef.current];
-    const sr = ScrollReveal({
-      distance: "40px",
-      duration: 1100,
-      delay: 150,
-      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-    });
-    sr.reveal(headingRef.current, { origin: "bottom" });
-    sr.reveal(contentRef.current, { origin: "bottom", delay: 300 });
-    return () => els.forEach((el) => sr.clean(el));
-  }, []);
+  useReveal([headingRef, contentRef]);
 
   const visibleProjects =
     filter === "all" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section
-      id="projects"
-      className="relative isolate w-full overflow-hidden border-t border-line bg-bg px-6 py-16 md:px-10 md:py-20 xl:px-[100px]"
-    >
-      {/* Background: one soft glow */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-secondary/10 blur-3xl" />
-      </div>
-
+    <section id="projects" className={`w-full border-t border-line bg-bg ${sectionPad}`}>
       <div className="mx-auto w-full max-w-[1200px]">
-        <div ref={headingRef} className="text-center">
-          <h2 className="font-heading text-4xl font-bold tracking-tight text-heading md:text-5xl">
-            Latest projects
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-body md:text-lg">
-            A few things I&apos;ve built, from college systems to React apps.
-          </p>
+        <div ref={headingRef}>
+          <SectionHeading
+            index="03"
+            label="Projects"
+            title="Latest projects"
+            intro="A few things I've built, from college systems to React apps."
+          />
         </div>
 
         <div ref={contentRef}>
           {/* Filter: segmented control */}
-          <div className="mt-10 flex justify-center">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
             <div
               role="group"
               aria-label="Filter projects"
-              className="inline-flex rounded-full border border-line bg-surface/60 p-1.5 backdrop-blur"
+              className="inline-flex rounded-lg border border-line bg-surface p-1"
             >
               {filters.map(({ label, value }) => (
                 <button
@@ -149,9 +126,9 @@ export default function Projects() {
                   type="button"
                   onClick={() => setFilter(value)}
                   aria-pressed={filter === value}
-                  className={`rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 motion-reduce:transition-none md:px-6 ${focusRing} ${
+                  className={`rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 md:px-5 ${focusRing} ${
                     filter === value
-                      ? "bg-primary text-bg shadow-[0_0_20px_-6px] shadow-primary"
+                      ? "bg-surface-2 text-heading shadow-[inset_0_0_0_1px_var(--color-line)]"
                       : "text-body hover:text-heading"
                   }`}
                 >
@@ -159,30 +136,33 @@ export default function Projects() {
                 </button>
               ))}
             </div>
+            <p className="font-mono text-xs text-muted" aria-live="polite">
+              Showing {visibleProjects.length} of {projects.length}
+            </p>
           </div>
 
           {/* Project cards */}
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             {visibleProjects.map((project) => (
               <article
                 key={project.title}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface/60 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_48px_-24px] hover:shadow-primary/30 starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none"
+                className={`${card} group flex flex-col overflow-hidden transition-[border-color,opacity] duration-300 hover:border-muted starting:opacity-0 motion-reduce:transition-none`}
               >
                 {/* Screenshot */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-bg">
+                <div className="aspect-[16/10] w-full overflow-hidden border-b border-line bg-surface-2">
                   <img
                     src={project.image}
                     alt={`${project.title} screenshot`}
                     loading="lazy"
-                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
-                  <span className="absolute left-3 top-3 rounded-full border border-line bg-bg/80 px-3 py-1 text-xs font-medium text-heading backdrop-blur">
-                    {categoryLabel[project.category]}
-                  </span>
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-heading text-xl font-semibold leading-snug tracking-tight text-heading">
+                  <p className="font-mono text-xs uppercase tracking-wider text-primary">
+                    {categoryLabel[project.category]}
+                  </p>
+                  <h3 className="mt-2 text-xl font-semibold leading-snug tracking-tight text-heading">
                     {project.title}
                   </h3>
 
@@ -191,12 +171,9 @@ export default function Projects() {
                   </p>
 
                   {/* Tech tags */}
-                  <ul className="mt-auto flex flex-wrap gap-2 pt-5">
+                  <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
                     {project.tech.map((tag) => (
-                      <li
-                        key={tag}
-                        className="rounded-full border border-line bg-bg/60 px-3 py-1 text-xs font-medium text-body"
-                      >
+                      <li key={tag} className={chip}>
                         {tag}
                       </li>
                     ))}
@@ -208,7 +185,7 @@ export default function Projects() {
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-bg transition-all duration-300 hover:bg-primary-hover hover:shadow-[0_0_20px_-6px] hover:shadow-primary motion-reduce:transition-none ${focusRing}`}
+                      className={`${btnPrimary} flex-1`}
                     >
                       <FaExternalLinkAlt className="text-xs" /> Live demo
                     </a>
@@ -216,7 +193,7 @@ export default function Projects() {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-heading transition-colors duration-300 hover:border-primary/60 hover:text-primary ${focusRing}`}
+                      className={`${btnSecondary} flex-1`}
                     >
                       <FaGithub /> GitHub
                     </a>
