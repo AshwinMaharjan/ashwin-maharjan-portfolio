@@ -13,7 +13,7 @@ const projects = [
       "MyCampus Hub is a web-based College Management System developed as an academic project to digitize and streamline core campus operations. The system provides role-based access for administrators, staff, and students, enabling efficient management of users, courses, subjects, notifications, and internal academic records.",
     tech: ["HTML", "CSS", "PHP", "JavaScript", "MySQL"],
     github: "https://github.com/AshwinMaharjan/MyCampus_Hub",
-    demo: "https://mycampus-hub.free.nf/",
+    demo: "https://mycampushub-gawv.onrender.com/",
   },
   {
     title: "JerseyFlow Ecommerce",
@@ -23,7 +23,7 @@ const projects = [
       "JerseyFlow is a web based jersey e-commerce website built using PHP, HTML, CSS, and JavaScript, with MySQL as the backend database. It allows users to browse sports jerseys, view product details, and manage purchases through a smooth and interactive interface. The system is designed with a focus on performance, user experience, and clean UI for a seamless online shopping experience.",
     tech: ["HTML", "CSS", "PHP", "JavaScript", "MySQL", "API"],
     github: "https://github.com/AshwinMaharjan/jerseyflow-ecommerce",
-    demo: "https://jersey-flow.free.nf/",
+    demo: "https://jerseyflow.onrender.com/",
   },
   {
     title: "Vertex: Modern Admin Dashboard",
@@ -51,7 +51,7 @@ const projects = [
       "A full-stack web application that allows users to browse movies, select seats and book tickets online. The system includes user authentication, seat availability validation and an admin panel for managing movies and shows. Built as an academic project to understand backend development and database-driven systems.",
     tech: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
     github: "https://github.com/AshwinMaharjan/cineXpress-management-system",
-    demo: "http://cinexpress.great-site.net/",
+    demo: "https://cinexpress-696f.onrender.com/",
   },
   {
     title: "CineSearch",
@@ -71,14 +71,14 @@ const projects = [
     demo: "https://movie-search-react-rust-nine.vercel.app/",
   },
   {
-    title: "ApexFrame Construction",
-    category: "frontend",
-    image: "/images/apex2.png",
+    title: "HireFlow",
+    category: "fullstack",
+    image: "/images/hireflow-ss.png",
     description:
-      "ApexFrame Construction is a responsive construction company website built with React, JSX, and Bootstrap. It features a service showcase, project portfolio, and contact section, structured with reusable components and deployed on Vercel.",
-    tech: ["React", "JSX", "Bootstrap", "JavaScript"],
-    github: "https://github.com/AshwinMaharjan/apexframe-construction",
-    demo: "https://apexframe-construction.vercel.app",
+      "HireFlow is a full-stack MERN job portal that connects candidates with recruiters. Candidates can search jobs, save them, apply with a resume and track their applications, while recruiters post and manage jobs and review applicants. It includes JWT authentication with email verification, real-time notifications with Socket.io and file uploads to Cloudinary.",
+    tech: ["MongoDB", "Express", "React", "Node.js", "Tailwind CSS", "Socket.io", "JWT", "Cloudinary"],
+    github: "https://github.com/AshwinMaharjan/hireflow-job-platform",
+    demo: "https://hireflow-wxwf.onrender.com/",
   },
 ];
 
@@ -108,7 +108,6 @@ export default function Projects() {
             index="03"
             label="Projects"
             title="Latest projects"
-            intro="A few things I've built, from college systems to React apps."
           />
         </div>
 
